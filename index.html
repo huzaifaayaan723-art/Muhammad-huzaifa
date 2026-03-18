@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huzaifa PPT Service</title>
+  <style>
+    body {font-family: Arial, sans-serif;background:#0f172a;color:white;margin:0}
+    header {background:#1e293b;padding:20px;text-align:center;font-size:24px;font-weight:bold}
+    .container {padding:15px;max-width:500px;margin:auto}
+    h2 {color:#38bdf8}
+    input, textarea, select, button {width:100%;padding:12px;margin:10px 0;border-radius:8px;border:none;font-size:16px}
+    button {background:#22c55e;color:white;cursor:pointer}
+    button:hover {background:#16a34a}
+    .pricing {background:#1e293b;padding:12px;border-radius:10px;margin-bottom:20px}
+    .whatsapp {background:#25D366;margin-top:10px}
+    .toggle {background:#334155;padding:10px;border-radius:10px;text-align:center;margin-bottom:15px}
+    .off {background:#ef4444 !important}
+  </style>
+</head>
+<body><header>
+  Huzaifa PPT Service 🚀
+</header><div class="container">  <div class="toggle">
+    <p id="statusText">🟢 Orders OPEN</p>
+    <button onclick="toggleOrders()" id="toggleBtn">Turn OFF Orders</button>
+  </div>  <h2>Custom PowerPoint Presentations</h2>
+  <p>Get a professional PPT in <b>2 days</b>!</p>  <div class="pricing">
+    <h3>Pricing 💰</h3>
+    <p>• Basic: ₨200</p>
+    <p>• Standard: ₨300</p>
+    <p>• Premium: ₨400</p>
+  </div>  <h2>Place Your Order 📝</h2>
+  <form onsubmit="sendToWhatsApp(); return false;" id="orderForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="contact" placeholder="WhatsApp Number" required>
+    <input type="text" id="topic" placeholder="Presentation Topic" required>
+    <select id="package">
+      <option>Basic</option>
+      <option>Standard</option>
+      <option>Premium</option>
+    </select>
+    <textarea id="details" placeholder="Instructions"></textarea>
+    <button type="submit">Submit Order</button>
+  </form><button class="whatsapp" onclick="openWhatsApp()">📱 Chat on WhatsApp</button>
+
+</div><script>
+  // 🔥 GLOBAL CONTROL (change true/false to control orders for everyone)
+  let ordersOpen = true;
+
+  function toggleOrders() {
+    ordersOpen = !ordersOpen;
+    let text = document.getElementById("statusText");
+    let btn = document.getElementById("toggleBtn");
+
+    if (!ordersOpen) {
+      text.innerHTML = "🔴 Orders CLOSED";
+      btn.innerHTML = "Turn ON Orders";
+      btn.classList.add("off");
+    } else {
+      text.innerHTML = "🟢 Orders OPEN";
+      btn.innerHTML = "Turn OFF Orders";
+      btn.classList.remove("off");
+    }
+  }
+
+  function sendToWhatsApp() {
+    if (!ordersOpen) {
+      alert("Orders are currently CLOSED. Please come back later.");
+      return;
+    }
+
+    let name = document.getElementById("name").value;
+    let contact = document.getElementById("contact").value;
+    let topic = document.getElementById("topic").value;
+    let pkg = document.getElementById("package").value;
+    let details = document.getElementById("details").value;
+
+    let message = `New Order:%0AName: ${name}%0AContact: ${contact}%0ATopic: ${topic}%0APackage: ${pkg}%0ADetails: ${details}`;
+
+    window.open(`https://wa.me/923168801453?text=${message}`, '_blank');
+  }
+
+  function openWhatsApp() {
+    window.open("https://wa.me/923XXXXXXXXX", '_blank');
+  }
+</script></body>
+</html>
