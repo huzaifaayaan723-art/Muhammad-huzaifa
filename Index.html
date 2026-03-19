@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Huzaifa PPT Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    header {
+      background: #020617;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      padding: 20px;
+    }
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      padding: 12px 20px;
+      background: #22c55e;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    .toggle {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>Huzaifa PPT Services</header>
+
+<div class="container">
+  <h2>Order Your Presentation</h2>
+
+  <input type="text" id="name" placeholder="Your Name"><br>
+  <textarea id="topic" placeholder="Enter your presentation topic"></textarea><br>
+
+  <button onclick="sendOrder()">Send Order on WhatsApp</button>
+
+  <div class="toggle">
+    <label>
+      <input type="checkbox" id="pauseToggle">
+      Pause Orders
+    </label>
+  </div>
+</div>
+
+<script>
+function sendOrder() {
+  let paused = document.getElementById("pauseToggle").checked;
+
+  if (paused) {
+    alert("Orders are currently paused. Please try again later.");
+    return;
+  }
+
+  let name = document.getElementById("name").value;
+  let topic = document.getElementById("topic").value;
+
+  let message = `Hello, my name is ${name}. I want a presentation on: ${topic}`;
+
+  window.open(`https://wa.me/923168801453?text=${encodeURIComponent(message)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
